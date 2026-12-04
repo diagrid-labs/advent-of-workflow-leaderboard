@@ -15,7 +15,7 @@ Rank is the number of challenges passed, and nothing else. Participants with the
 <!-- STANDINGS:START -->
 | Rank | Handle | Passes | Passed challenges | Diagrid runs |
 |---|---|---|---|---|
-| EXAMPLE | `example-handle` (not a real participant, format only) | 3 | [1](#) [3](#) [5](#) | 1 |
+| 1 | [`zachbonham`](https://github.com/zachbonham) | 1 | [1](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/9) | 0 |
 <!-- STANDINGS:END -->
 
 How to read it:
