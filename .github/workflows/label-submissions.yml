@@ -1,0 +1,50 @@
+# Adds the submission labels to submission issues that were not opened through the issue form.
+#
+# The form (.github/ISSUE_TEMPLATE/submission.yml) adds `submission` and `pending`, but an issue
+# created with `gh issue create` or the API skips the form, and GitHub drops labels that a
+# non-collaborator tries to set. Such an issue never reaches the review queue or the standings.
+#
+# This labels any issue whose body has the form's "### Challenge number" heading followed by a
+# number from 1 to 12, as long as it has none of the review labels yet. It never touches an
+# issue that is already labelled, so a participant editing a passed or failed issue changes nothing.
+
+name: Label submissions
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  issues: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const body = (issue.body || "").replace(/\r\n/g, "\n");
+            // Same pattern as parse_challenge in scripts/holopin_awards.py.
+            const match = /^###\s*Challenge number\s*\n+\s*(\d+)\s*$/m.exec(body);
+            const challenge = match ? Number(match[1]) : NaN;
+            if (!(challenge >= 1 && challenge <= 12)) {
+              core.info(`#${issue.number}: no challenge number 1-12 in the body, nothing to do`);
+              return;
+            }
+
+            const reviewLabels = ["submission", "pending", "pass", "fail"];
+            const current = (issue.labels || []).map((label) => label.name);
+            if (current.some((name) => reviewLabels.includes(name))) {
+              core.info(`#${issue.number}: already labelled (${current.join(", ")}), nothing to do`);
+              return;
+            }
+
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issue.number,
+              labels: ["submission", "pending"],
+            });
+            core.info(`#${issue.number}: challenge ${challenge}, added submission and pending`);
