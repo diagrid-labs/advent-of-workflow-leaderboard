@@ -17,6 +17,7 @@ Rank is the number of challenges passed, and nothing else. Participants with the
 |---|---|---|---|---|
 | 1 | [`zachbonham`](https://github.com/zachbonham) | 1 | [1](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/9) | 0 |
 | 1 | [`VictorMoni`](https://github.com/VictorMoni) | 1 | [1](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/11) | 1 |
+| 1 | [`Ezequie1Sc`](https://github.com/Ezequie1Sc) | 1 | [1](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/13) | 0 |
 <!-- STANDINGS:END -->
 
 How to read it:
