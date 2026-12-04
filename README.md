@@ -10,13 +10,13 @@ North Pole Station has run on TINSEL — Tracking, Inventory, Scheduling and Elf
 
 ## Standings
 
-Rank is the number of challenges passed, and nothing else. Participants with the same number of passes share a rank and are listed alphabetically.
+Rank is the number of challenges passed, and nothing else. Participants with the same number of passes share a rank and are listed in the order they reached that number of passes.
 
 <!-- STANDINGS:START -->
 | Rank | Handle | Passes | Passed challenges | Diagrid runs |
 |---|---|---|---|---|
-| 1 | [`VictorMoni`](https://github.com/VictorMoni) | 1 | [1](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/11) | 1 |
 | 1 | [`zachbonham`](https://github.com/zachbonham) | 1 | [1](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/9) | 0 |
+| 1 | [`VictorMoni`](https://github.com/VictorMoni) | 1 | [1](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/11) | 1 |
 <!-- STANDINGS:END -->
 
 How to read it:

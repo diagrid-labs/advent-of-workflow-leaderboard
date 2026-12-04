@@ -1,7 +1,9 @@
 """Rebuild the Advent of Workflow standings table in README.md from the submission issues.
 
 Rank is the number of distinct challenges passed. Equal passes share a rank (dense: 1, 1, 2)
-and are listed by handle, ignoring case. Diagrid runs are shown but never affect order.
+and are listed by who reached that number of passes first: the latest of their per-challenge
+first pass times (the issue's closedAt, which is when it was scored). An exact tie on time
+falls back to the handle, ignoring case. Diagrid runs are shown but never affect order.
 Only the text between the STANDINGS markers changes. The script never commits or pushes.
 
 Usage:
@@ -96,11 +98,13 @@ def build_rows(issues: list[dict], excluded: set[str]) -> list[Row]:
     for key, challenges in passed.items():
         links = tuple((c, min(entries)[1]) for c, entries in sorted(challenges.items()))
         runs = sum(any(bonus for _, _, bonus in entries) for entries in challenges.values())
-        unranked.append((len(challenges), key, links, runs))
-    unranked.sort(key=lambda item: (-item[0], item[1]))
+        # when the participant reached this pass count: the last of their first passes
+        reached = max(min(entries)[0] for entries in challenges.values())
+        unranked.append((len(challenges), reached, key, links, runs))
+    unranked.sort(key=lambda item: (-item[0], item[1], item[2]))
 
     rows, rank, previous = [], 0, None
-    for passes, key, links, runs in unranked:
+    for passes, _, key, links, runs in unranked:
         if passes != previous:
             rank, previous = rank + 1, passes
         rows.append(Row(rank, logins[key], passes, links, runs, key in excluded))

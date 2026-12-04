@@ -41,6 +41,26 @@ class BuildRowsTest(unittest.TestCase):
         self.assertTrue(numbers.isdisjoint({401, 402, 403, 404, 405}))
         self.assertTrue({"gina", "ghost", "hank", "ivy", "jack"}.isdisjoint(self.by_login))
 
+    def test_ties_are_listed_by_who_reached_the_pass_count_first(self):
+        def passed(number, login, challenge, closed_at):
+            return {"number": number, "author": {"login": login}, "state": "CLOSED",
+                    "body": f"### Challenge number\n\n{challenge}\n",
+                    "labels": [{"name": "submission"}, {"name": "pass"}], "closedAt": closed_at}
+
+        issues = [
+            passed(1, "zach", 1, "2026-12-04T09:00:00Z"),
+            passed(2, "Victor", 1, "2026-12-04T10:00:00Z"),
+            # amy passed challenge 1 first, but reached two passes last
+            passed(3, "amy", 1, "2026-12-01T09:00:00Z"),
+            passed(4, "amy", 2, "2026-12-09T09:00:00Z"),
+            passed(5, "kim", 1, "2026-12-03T09:00:00Z"),
+            passed(6, "kim", 2, "2026-12-05T09:00:00Z"),
+            # a later duplicate pass of challenge 2 does not move kim down
+            passed(7, "kim", 2, "2026-12-10T09:00:00Z"),
+        ]
+        self.assertEqual([(r.rank, r.login) for r in build_rows(issues, excluded=set())],
+                         [(1, "kim"), (1, "amy"), (2, "zach"), (2, "Victor")])
+
     def test_issue_order_does_not_matter(self):
         self.assertEqual(build_rows(list(reversed(ISSUES)), excluded={"DAVE"}), self.rows)
 
