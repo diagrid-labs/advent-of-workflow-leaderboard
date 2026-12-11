@@ -17,10 +17,10 @@ Rank is the number of challenges passed, and nothing else. Participants with the
 |---|---|---|---|---|
 | 1 | [`VictorMoni`](https://github.com/VictorMoni) | 4 | [1](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/11) [2](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/19) [3](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/20) [4](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/21) | 4 |
 | 2 | [`renaesop`](https://github.com/renaesop) | 3 | [1](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/17) [2](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/18) [3](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/16) | 0 |
+| 2 | [`lyjlcbhtq`](https://github.com/lyjlcbhtq) | 3 | [1](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/22) [2](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/23) [3](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/24) | 3 |
 | 3 | [`Ezequie1Sc`](https://github.com/Ezequie1Sc) | 2 | [1](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/13) [2](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/14) | 0 |
 | 3 | [`weihaoyang`](https://github.com/weihaoyang) | 2 | [1](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/10) [2](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/12) | 0 |
 | 3 | [`zachbonham`](https://github.com/zachbonham) | 2 | [1](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/9) [2](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/15) | 0 |
-| 3 | [`lyjlcbhtq`](https://github.com/lyjlcbhtq) | 2 | [1](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/22) [2](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/23) | 2 |
 <!-- STANDINGS:END -->
 
 How to read it:
