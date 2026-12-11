@@ -107,8 +107,18 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
+def utf8_stdio() -> None:
+    """Decode and print as UTF-8 whatever the locale is: on Windows it is cp1252,
+    which cannot handle the curly quotes and dashes that come out of gh."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(encoding="utf-8", errors="replace")
+
+
 def _gh_json(args: list[str]):
-    result = subprocess.run(["gh", *args], check=True, capture_output=True, text=True)
+    result = subprocess.run(["gh", *args], check=True, capture_output=True,
+                            text=True, encoding="utf-8")
     return json.loads(result.stdout)
 
 
@@ -129,6 +139,7 @@ def _all_comments() -> list[dict]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    utf8_stdio()
     args = parse_args(argv)
     maintainers = {m.strip() for m in args.maintainers.split(",") if m.strip()}
 

@@ -27,7 +27,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from holopin_awards import (DELETED_LOGINS, REPO, IncompleteIssueList, _read_excluded, check_complete,
-                            parse_challenge)
+                            parse_challenge, utf8_stdio)
 
 ISSUE_LIMIT = 1000
 START = "<!-- STANDINGS:START -->"
@@ -141,13 +141,14 @@ def _fetch_issues() -> list[dict]:
     result = subprocess.run(
         ["gh", "issue", "list", "-R", REPO, "--label", "submission", "--state", "all",
          "--limit", str(ISSUE_LIMIT), "--json", "number,author,body,labels,state,closedAt"],
-        check=True, capture_output=True, text=True)
+        check=True, capture_output=True, text=True, encoding="utf-8")
     issues = json.loads(result.stdout)
     check_complete(issues, ISSUE_LIMIT)
     return issues
 
 
 def main(argv: list[str] | None = None) -> int:
+    utf8_stdio()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--exclude", help="file with one excluded GitHub handle per line")
     parser.add_argument("--check", action="store_true",

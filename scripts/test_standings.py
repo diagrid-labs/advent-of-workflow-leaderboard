@@ -8,7 +8,7 @@ from unittest import mock
 import standings
 from standings import build_rows, find_problems, main, render_block, replace_block
 
-ISSUES = json.loads((Path(__file__).parent / "fixtures" / "standings_issues.json").read_text())
+ISSUES = json.loads((Path(__file__).parent / "fixtures" / "standings_issues.json").read_text(encoding="utf-8"))
 
 
 class BuildRowsTest(unittest.TestCase):
@@ -123,34 +123,34 @@ class MainTest(unittest.TestCase):
             return main(["--readme", str(self.readme), *args])
 
     def test_check_reports_difference_then_passes_after_write(self):
-        self.readme.write_text(README)
+        self.readme.write_text(README, encoding="utf-8", newline="\n")
         self.assertEqual(self.run_main("--check"), 1)
-        self.assertEqual(self.readme.read_text(), README)
+        self.assertEqual(self.readme.read_text(encoding="utf-8"), README)
         self.assertEqual(self.run_main(), 0)
-        self.assertIn("[`bob`](https://github.com/bob)", self.readme.read_text())
+        self.assertIn("[`bob`](https://github.com/bob)", self.readme.read_text(encoding="utf-8"))
         self.assertEqual(self.run_main("--check"), 0)
 
     def test_marker_error_leaves_file_untouched_and_returns_2(self):
-        self.readme.write_text("no markers here\n")
+        self.readme.write_text("no markers here\n", encoding="utf-8", newline="\n")
         self.assertEqual(self.run_main(), 2)
-        self.assertEqual(self.readme.read_text(), "no markers here\n")
+        self.assertEqual(self.readme.read_text(encoding="utf-8"), "no markers here\n")
 
     def test_exclude_file_marks_handles(self):
-        self.readme.write_text(README)
+        self.readme.write_text(README, encoding="utf-8", newline="\n")
         excluded = Path(self.dir.name) / "excluded.txt"
-        excluded.write_text("# staff\n@Dave\n")
+        excluded.write_text("# staff\n@Dave\n", encoding="utf-8", newline="\n")
         self.assertEqual(self.run_main("--exclude", str(excluded)), 0)
-        self.assertIn("[`dave`](https://github.com/dave) †", self.readme.read_text())
+        self.assertIn("[`dave`](https://github.com/dave) †", self.readme.read_text(encoding="utf-8"))
 
     def test_issue_limit_reached_stops_with_2(self):
-        self.readme.write_text(README)
+        self.readme.write_text(README, encoding="utf-8", newline="\n")
         with mock.patch.object(standings.subprocess, "run") as run:
             run.return_value.stdout = json.dumps([{}] * standings.ISSUE_LIMIT)
             self.assertEqual(main(["--readme", str(self.readme), "--check"]), 2)
-        self.assertEqual(self.readme.read_text(), README)
+        self.assertEqual(self.readme.read_text(encoding="utf-8"), README)
 
     def test_gh_failure_or_missing_returns_2_not_1(self):
-        self.readme.write_text(README)
+        self.readme.write_text(README, encoding="utf-8", newline="\n")
         for error in (subprocess.CalledProcessError(1, ["gh"]), FileNotFoundError("gh")):
             with mock.patch.object(standings.subprocess, "run", side_effect=error):
                 self.assertEqual(main(["--readme", str(self.readme), "--check"]), 2)
@@ -165,18 +165,18 @@ class MainTest(unittest.TestCase):
         self.assertEqual(self.run_main("--check"), 0)
 
     def test_check_sees_a_line_ending_only_difference(self):
-        self.readme.write_text(README)
+        self.readme.write_text(README, encoding="utf-8", newline="\n")
         self.run_main()
         mixed = self.readme.read_bytes().replace(b"| 1 |", b"| 1 |", 1).replace(b"\n", b"\r\n", 1)
         self.readme.write_bytes(mixed)
         self.assertEqual(self.run_main("--check"), 1)
 
     def test_exclude_file_with_bom_still_marks_the_first_handle(self):
-        self.readme.write_text(README)
+        self.readme.write_text(README, encoding="utf-8", newline="\n")
         excluded = Path(self.dir.name) / "excluded.txt"
         excluded.write_bytes("\ufeffdave\r\n".encode("utf-8"))
         self.assertEqual(self.run_main("--exclude", str(excluded)), 0)
-        self.assertIn("[`dave`](https://github.com/dave) †", self.readme.read_text())
+        self.assertIn("[`dave`](https://github.com/dave) †", self.readme.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

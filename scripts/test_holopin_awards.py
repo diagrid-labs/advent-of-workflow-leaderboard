@@ -17,7 +17,7 @@ MAINTAINER_AWARD = {"author": {"login": "marcduiker"},
 BOT_REPLY = {"author": {"login": "holopin-bot[bot]"},
              "body": "Congratulations @alice, the maintainer of this repository has issued you a badge! Here it is: https://holopin.io/claim/abc"}
 
-ISSUES = json.loads((Path(__file__).parent / "fixtures" / "issues.json").read_text())
+ISSUES = json.loads((Path(__file__).parent / "fixtures" / "issues.json").read_text(encoding="utf-8"))
 
 
 class ParseChallengeTest(unittest.TestCase):
