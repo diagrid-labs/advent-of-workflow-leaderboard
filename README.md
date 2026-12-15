@@ -23,7 +23,7 @@ Rank is the number of challenges passed, and nothing else. Participants with the
 | 3 | [`weihaoyang`](https://github.com/weihaoyang) | 2 | [1](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/10) [2](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/12) | 0 |
 | 3 | [`zachbonham`](https://github.com/zachbonham) | 2 | [1](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/9) [2](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/15) | 0 |
 | 3 | [`yueda-crypto`](https://github.com/yueda-crypto) | 2 | [6](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/36) [7](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/39) | 0 |
-| 4 | [`DaoHuuTrong2404`](https://github.com/DaoHuuTrong2404) | 1 | [1](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/41) | 1 |
+| 3 | [`DaoHuuTrong2404`](https://github.com/DaoHuuTrong2404) | 2 | [1](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/41) [2](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/42) | 2 |
 <!-- STANDINGS:END -->
 
 How to read it:
