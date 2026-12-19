@@ -25,7 +25,7 @@ Rank is the number of challenges passed, and nothing else. Participants with the
 | 4 | [`weihaoyang`](https://github.com/weihaoyang) | 2 | [1](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/10) [2](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/12) | 0 |
 | 4 | [`zachbonham`](https://github.com/zachbonham) | 2 | [1](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/9) [2](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/15) | 0 |
 | 4 | [`yueda-crypto`](https://github.com/yueda-crypto) | 2 | [6](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/36) [7](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/39) | 0 |
-| 5 | [`SousALaw`](https://github.com/SousALaw) | 1 | [1](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/64) | 0 |
+| 4 | [`SousALaw`](https://github.com/SousALaw) | 2 | [1](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/64) [2](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/65) | 0 |
 <!-- STANDINGS:END -->
 
 How to read it:
