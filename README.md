@@ -33,6 +33,7 @@ Rank is the number of challenges passed, and nothing else. Participants with the
 | 4 | [`yueda-crypto`](https://github.com/yueda-crypto) | 2 | [6](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/36) [7](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/39) | 0 |
 | 4 | [`TomHaoZi`](https://github.com/TomHaoZi) | 2 | [1](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/149) [2](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/150) | 0 |
 | 5 | [`ayushozha`](https://github.com/ayushozha) | 1 | [1](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/148) | 0 |
+| 5 | [`swarnnim`](https://github.com/swarnnim) | 1 | [1](https://github.com/diagrid-labs/advent-of-workflow-leaderboard/issues/151) | 0 |
 <!-- STANDINGS:END -->
 
 How to read it:
